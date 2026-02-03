@@ -248,10 +248,10 @@ const ServiceDetail = () => {
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeService}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -20 }}
-                transition={{ duration: 0.3 }}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.2 }}
                 className="bg-white rounded-2xl p-8 border border-gray-100 shadow-sm"
               >
                 <div className="space-y-8">
@@ -268,16 +268,13 @@ const ServiceDetail = () => {
                     <h4 className="text-lg font-semibold text-gray-900 mb-3">Key Capabilities</h4>
                     <div className="grid sm:grid-cols-2 gap-3">
                       {services[activeService].capabilities.map((capability, idx) => (
-                        <motion.div
+                        <div
                           key={idx}
-                          initial={{ opacity: 0, x: 20 }}
-                          animate={{ opacity: 1, x: 0 }}
-                          transition={{ delay: idx * 0.1 }}
                           className="flex items-center gap-3 p-3 rounded-lg bg-gray-50 hover:bg-gray-100 transition-colors duration-300"
                         >
                           <div className="w-1.5 h-1.5 rounded-full bg-[#b48a98]" />
                           <span className="text-gray-600 text-sm">{capability}</span>
-                        </motion.div>
+                        </div>
                       ))}
                     </div>
                   </div>
@@ -287,16 +284,13 @@ const ServiceDetail = () => {
                     <h4 className="text-lg font-semibold text-gray-900 mb-3">Key Outcomes</h4>
                     <div className="grid sm:grid-cols-2 gap-3">
                       {services[activeService].outcomes.map((outcome, idx) => (
-                        <motion.div
+                        <div
                           key={idx}
-                          initial={{ opacity: 0, x: 20 }}
-                          animate={{ opacity: 1, x: 0 }}
-                          transition={{ delay: idx * 0.1 }}
                           className="flex items-center gap-3 p-3 rounded-lg bg-[#b48a98]/5 hover:bg-[#b48a98]/10 transition-colors duration-300"
                         >
                           <div className="w-1.5 h-1.5 rounded-full bg-[#b48a98]" />
                           <span className="text-gray-600 text-sm">{outcome}</span>
-                        </motion.div>
+                        </div>
                       ))}
                     </div>
                   </div>
@@ -308,13 +302,7 @@ const ServiceDetail = () => {
                       className="inline-flex items-center gap-2 px-6 py-3 bg-[#b48a98] text-white rounded-full hover:bg-[#b48a98]/90 transition-all duration-300 text-sm font-medium group shadow-sm hover:shadow-md"
                     >
                       Discuss your {services[activeService].title.toLowerCase()} needs
-                      <motion.span
-                        className="w-4 h-4"
-                        whileHover={{ x: 4 }}
-                        transition={{ type: "spring", stiffness: 400, damping: 10 }}
-                      >
-                        <ArrowRight className="w-4 h-4" />
-                      </motion.span>
+                      <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                     </Link>
                   </div>
                 </div>

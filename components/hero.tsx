@@ -22,14 +22,24 @@ const Hero = () => {
         <div className="absolute inset-0 bg-gradient-to-br from-[#5b3c46]/25 via-transparent to-[#996475]/20"></div>
       </div>
 
+      {/* Deterministic positions/delays to avoid hydration mismatch (no Math.random) */}
       <div className="absolute inset-0 z-5">
-        {[...Array(8)].map((_, i) => (
+        {[
+          { left: 12, top: 18, duration: 4.2, delay: 0 },
+          { left: 88, top: 22, duration: 5, delay: 0.3 },
+          { left: 45, top: 8, duration: 4.8, delay: 0.6 },
+          { left: 72, top: 75, duration: 5.5, delay: 0.2 },
+          { left: 25, top: 82, duration: 4.5, delay: 0.8 },
+          { left: 60, top: 45, duration: 5.2, delay: 0.1 },
+          { left: 5, top: 55, duration: 4.3, delay: 0.5 },
+          { left: 92, top: 38, duration: 5.8, delay: 0.4 },
+        ].map((pos, i) => (
           <motion.div
             key={i}
             className="absolute w-1 h-1 bg-[#cea7b1]/30 rounded-full"
             style={{
-              left: `${Math.random() * 100}%`,
-              top: `${Math.random() * 100}%`,
+              left: `${pos.left}%`,
+              top: `${pos.top}%`,
             }}
             animate={{
               y: [-20, -30, -20],
@@ -37,9 +47,9 @@ const Hero = () => {
               scale: [0.8, 1.2, 0.8],
             }}
             transition={{
-              duration: 4 + Math.random() * 2,
+              duration: pos.duration,
               repeat: Infinity,
-              delay: Math.random() * 2,
+              delay: pos.delay,
               ease: "easeInOut"
             }}
           />

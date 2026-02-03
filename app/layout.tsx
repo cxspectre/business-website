@@ -9,6 +9,7 @@ import ClientLayout from "@/components/client-layout"
 import ErrorBoundary from "@/components/error-boundary"
 import CookieBanner from "@/components/cookie-banner"
 import { JsonLd } from "@/components/seo/json-ld"
+import { Analytics } from "@vercel/analytics/next"
 
 const inter = Inter({ subsets: ["latin"] })
 
@@ -89,6 +90,7 @@ export default function RootLayout({
             <CookieBanner />
           </ThemeProvider>
         </ErrorBoundary>
+        <Analytics />
       </body>
     </html>
   )

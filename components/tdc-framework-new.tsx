@@ -1,7 +1,7 @@
 "use client"
 
-import { useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { useState, memo } from 'react'
+import { motion } from 'framer-motion'
 import { Search, Target, Rocket, Shield, ArrowRight, ChevronRight, ChevronDown, CheckCircle2, Compass, Zap, Lock } from 'lucide-react'
 import { typography, getContainerClasses } from "@/lib/typography"
 
@@ -186,7 +186,7 @@ const MiniNav = ({ activePhase, onPhaseSelect }: {
   )
 }
 
-const PhaseCard = ({ phase, isExpanded, onToggle, onNextPhase }: {
+const PhaseCard = memo(({ phase, isExpanded, onToggle, onNextPhase }: {
   phase: Phase
   isExpanded: boolean
   onToggle: () => void
@@ -210,7 +210,7 @@ const PhaseCard = ({ phase, isExpanded, onToggle, onNextPhase }: {
   return (
     <div 
       className={`
-        group relative overflow-hidden rounded-2xl border transition-all duration-500 ease-in-out cursor-pointer
+        group relative overflow-hidden rounded-2xl border transition-all duration-200 ease-out cursor-pointer
         ${isExpanded 
           ? 'bg-white shadow-xl border-[#b48a98]/20 ring-2 ring-[#b48a98]/10' 
           : 'bg-white shadow-sm border-gray-100 hover:shadow-lg hover:border-[#b48a98]/20'
@@ -246,78 +246,75 @@ const PhaseCard = ({ phase, isExpanded, onToggle, onNextPhase }: {
         </div>
       </button>
 
-      <AnimatePresence>
-        {isExpanded && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.3 }}
-            className="px-6 pb-6"
-          >
-            <div className="border-t border-gray-100 pt-6 space-y-6">
-              {/* Punchline */}
-              <div className="bg-gradient-to-br from-[#b48a98]/5 to-[#b48a98]/10 p-4 rounded-xl border border-[#b48a98]/10">
-                <p className="text-gray-900 text-base font-medium leading-relaxed">
-                  {phase.punchline}
-                </p>
-              </div>
-
-              {/* Main Content */}
-              <div>
-                <p className="text-gray-600 leading-relaxed">
-                  {phase.description}
-                </p>
-              </div>
-
-              {/* Deliverables */}
-              <div>
-                <h4 className="text-sm font-semibold text-[#b48a98] mb-3 uppercase tracking-wide">
-                  Key Deliverables
-                </h4>
-                <ul className="space-y-2">
-                  {phase.deliverables.map((deliverable, index) => (
-                    <li 
-                      key={index}
-                      className="flex items-start gap-3"
-                    >
-                      <div className="w-4 h-4 rounded-full bg-[#b48a98]/10 flex items-center justify-center mt-0.5 flex-shrink-0">
-                        <CheckCircle2 className="w-3 h-3 text-[#b48a98]" />
-                      </div>
-                      <span className="text-gray-600 text-sm leading-relaxed">{deliverable}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              {/* Conclusion */}
-              <div className="bg-gray-50 rounded-xl p-4 space-y-2">
-                <p className="text-gray-500 text-sm italic">{phase.conclusion.without}</p>
-                <p className="text-gray-900 font-medium text-sm">{phase.conclusion.with}</p>
-              </div>
-
-              {/* Next Phase */}
-              {phase.nextPhase && (
-                <div className="pt-2">
-                  <button
-                    onClick={(e) => {
-                      e.stopPropagation()
-                      onNextPhase?.(phase.nextPhase!.id)
-                    }}
-                    className="group inline-flex items-center gap-2 text-[#b48a98] hover:text-[#9a7a88] transition-colors duration-300 font-medium text-sm"
-                  >
-                    <span>Next: {phase.nextPhase.title}</span>
-                    <ArrowRight className="w-3 h-3 group-hover:translate-x-1 transition-transform duration-300" />
-                  </button>
-                </div>
-              )}
+      {/* Grid-based expand – animates grid-template-rows for 60fps */}
+      <div
+        className="grid transition-[grid-template-rows] duration-200 ease-out"
+        style={{ gridTemplateRows: isExpanded ? "1fr" : "0fr" }}
+      >
+        <div className="min-h-0 overflow-hidden">
+          <div className="border-t border-gray-100 pt-6 pb-6 px-6 space-y-6">
+            {/* Punchline */}
+            <div className="bg-gradient-to-br from-[#b48a98]/5 to-[#b48a98]/10 p-4 rounded-xl border border-[#b48a98]/10">
+              <p className="text-gray-900 text-base font-medium leading-relaxed">
+                {phase.punchline}
+              </p>
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+
+            {/* Main Content */}
+            <div>
+              <p className="text-gray-600 leading-relaxed">
+                {phase.description}
+              </p>
+            </div>
+
+            {/* Deliverables */}
+            <div>
+              <h4 className="text-sm font-semibold text-[#b48a98] mb-3 uppercase tracking-wide">
+                Key Deliverables
+              </h4>
+              <ul className="space-y-2">
+                {phase.deliverables.map((deliverable, index) => (
+                  <li
+                    key={index}
+                    className="flex items-start gap-3"
+                  >
+                    <div className="w-4 h-4 rounded-full bg-[#b48a98]/10 flex items-center justify-center mt-0.5 flex-shrink-0">
+                      <CheckCircle2 className="w-3 h-3 text-[#b48a98]" />
+                    </div>
+                    <span className="text-gray-600 text-sm leading-relaxed">{deliverable}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Conclusion */}
+            <div className="bg-gray-50 rounded-xl p-4 space-y-2">
+              <p className="text-gray-500 text-sm italic">{phase.conclusion.without}</p>
+              <p className="text-gray-900 font-medium text-sm">{phase.conclusion.with}</p>
+            </div>
+
+            {/* Next Phase */}
+            {phase.nextPhase && (
+              <div className="pt-2">
+                <button
+                  onClick={(e) => {
+                    e.stopPropagation()
+                    onNextPhase?.(phase.nextPhase!.id)
+                  }}
+                  className="group inline-flex items-center gap-2 text-[#b48a98] hover:text-[#9a7a88] transition-colors duration-300 font-medium text-sm"
+                >
+                  <span>Next: {phase.nextPhase.title}</span>
+                  <ArrowRight className="w-3 h-3 group-hover:translate-x-1 transition-transform duration-300" />
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
     </div>
   )
-}
+})
+PhaseCard.displayName = "PhaseCard"
 
 export default function TdcFrameworkNew() {
   const [expandedPhase, setExpandedPhase] = useState<string | null>(null)
@@ -333,54 +330,33 @@ export default function TdcFrameworkNew() {
       <div className="absolute bottom-20 left-20 w-48 h-48 bg-[#b48a98]/3 rounded-full blur-3xl" />
 
       <div className={`relative ${getContainerClasses("main", "section")}`}>
-        {/* Section Header */}
-        <div className={typography.spacing.sectionMargin}>
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-2 px-3 py-1 bg-[#b48a98]/10 rounded-full mb-6 text-[#b48a98] font-medium text-sm"
-          >
+        {/* Section Header – single whileInView to keep interactions smooth */}
+        <motion.div
+          className={typography.spacing.sectionMargin}
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.5 }}
+        >
+          <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#b48a98]/10 rounded-full mb-6 text-[#b48a98] font-medium text-sm">
             <div className="w-1.5 h-1.5 bg-[#b48a98] rounded-full" />
             Our Framework
-          </motion.div>
-          
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className={`${typography.h2} text-gray-900 ${typography.spacing.titleMargin}`}
-          >
+          </div>
+          <h2 className={`${typography.h2} text-gray-900 ${typography.spacing.titleMargin}`}>
             An Operating System for{" "}
-            <span className="text-[#b48a98]">
-              Transformation
-            </span>
-          </motion.h2>
-
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className={`${typography.body.large} text-gray-600 max-w-3xl ${typography.spacing.componentMargin}`}
-          >
+            <span className="text-[#b48a98]">Transformation</span>
+          </h2>
+          <p className={`${typography.body.large} text-gray-600 max-w-3xl ${typography.spacing.componentMargin}`}>
             It's not just a framework. It's a strategic firewall — against wasted effort, lost trust, and fragile execution.
-          </motion.p>
-
-          <motion.button 
-            initial={{ opacity: 0, y: 10 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.4 }}
-            whileHover={{ y: -2 }}
+          </p>
+          <button
             onClick={() => setExpandedPhase('discover')}
-            className="group inline-flex items-center gap-3 px-6 py-3 bg-[#b48a98] text-white rounded-full font-medium hover:bg-[#9a7a88] transition-all duration-300 shadow-lg hover:shadow-xl"
+            className="group inline-flex items-center gap-3 px-6 py-3 bg-[#b48a98] text-white rounded-full font-medium hover:bg-[#9a7a88] transition-all duration-300 shadow-lg hover:shadow-xl hover:-translate-y-0.5"
           >
             See how we make it happen
             <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform duration-300" />
-          </motion.button>
-        </div>
+          </button>
+        </motion.div>
 
         {/* Core Principles - Clean layout matching site style */}
         <motion.div 
@@ -447,31 +423,18 @@ export default function TdcFrameworkNew() {
           </h2>
         </motion.div>
 
-        {/* Framework Grid - Simplified */}
-        <motion.div 
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.8, delay: 0.6 }}
-          className="grid md:grid-cols-2 gap-6 mb-20"
-        >
-          {phases.map((phase, index) => (
-            <motion.div
+        {/* Framework Grid – no per-card motion to keep expand smooth */}
+        <div className="grid md:grid-cols-2 gap-6 mb-20">
+          {phases.map((phase) => (
+            <PhaseCard
               key={phase.id}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.6, delay: 0.7 + index * 0.1 }}
-            >
-              <PhaseCard
-                phase={phase}
-                isExpanded={expandedPhase === phase.id}
-                onToggle={() => togglePhase(phase.id)}
-                onNextPhase={setExpandedPhase}
-              />
-            </motion.div>
+              phase={phase}
+              isExpanded={expandedPhase === phase.id}
+              onToggle={() => togglePhase(phase.id)}
+              onNextPhase={setExpandedPhase}
+            />
           ))}
-        </motion.div>
+        </div>
 
         {/* Key Insight - Simple and clean */}
         <motion.div 

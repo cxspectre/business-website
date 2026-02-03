@@ -1,7 +1,7 @@
 "use client"
 
-import { useState, useCallback, useEffect } from "react"
-import { motion, AnimatePresence } from "framer-motion"
+import { useState } from "react"
+import { motion } from "framer-motion"
 import { ChevronRight, Building2, Factory, Landmark } from "lucide-react"
 import { typography, getContainerClasses } from "@/lib/typography"
 
@@ -154,25 +154,17 @@ const TransformativeImpact: React.FC = () => {
           </motion.p>
         </div>
 
-        {/* Case Studies Grid */}
+        {/* Case Studies Grid – plain divs so expand/hover stay 60fps */}
         <div className="grid lg:grid-cols-3 gap-6 mb-12">
           {caseStudies.map((caseStudy, index) => (
-            <motion.div
+            <div
               key={caseStudy.title}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ 
-                duration: 0.6, 
-                delay: index * 0.15,
-                ease: [0.23, 1, 0.32, 1]
-              }}
-              onHoverStart={() => setHoveredCase(index)}
-              onHoverEnd={() => setHoveredCase(null)}
+              onMouseEnter={() => setHoveredCase(index)}
+              onMouseLeave={() => setHoveredCase(null)}
               onClick={() => setExpandedCase(expandedCase === index ? null : index)}
               className="group relative cursor-pointer"
             >
-              <div className={`relative bg-white rounded-2xl p-6 border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-500 h-full group-hover:-translate-y-2 ${caseStudy.color.hover}`}>
+              <div className={`relative bg-white rounded-2xl p-6 border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300 h-full group-hover:-translate-y-2 ${caseStudy.color.hover}`}>
                 
                 {/* Header with icon */}
                 <div className="relative mb-6">
@@ -214,15 +206,12 @@ const TransformativeImpact: React.FC = () => {
                   <p className="text-sm text-gray-600 leading-relaxed">{caseStudy.challenge}</p>
                 </div>
                 
-                <AnimatePresence>
-                  {(expandedCase === index || hoveredCase === index) && (
-                    <motion.div
-                      initial={{ opacity: 0, height: 0 }}
-                      animate={{ opacity: 1, height: "auto" }}
-                      exit={{ opacity: 0, height: 0 }}
-                      transition={{ duration: 0.3, ease: [0.23, 1, 0.32, 1] }}
-                      className="space-y-4"
-                    >
+                <div
+                  className="grid transition-[grid-template-rows] duration-200 ease-out"
+                  style={{ gridTemplateRows: (expandedCase === index || hoveredCase === index) ? "1fr" : "0fr" }}
+                >
+                  <div className="min-h-0 overflow-hidden">
+                    <div className="space-y-4">
                       <div>
                         <h4 className="text-sm font-semibold text-gray-900 mb-2 flex items-center gap-2">
                           <span className="w-4 h-4 rounded-full bg-gray-100 flex items-center justify-center text-[10px] font-bold text-gray-500">→</span>
@@ -230,7 +219,6 @@ const TransformativeImpact: React.FC = () => {
                         </h4>
                         <p className="text-sm text-gray-600 leading-relaxed">{caseStudy.solution}</p>
                       </div>
-                      
                       <div>
                         <h4 className="text-sm font-semibold text-gray-900 mb-3 flex items-center gap-2">
                           <span className="w-4 h-4 rounded-full bg-gray-100 flex items-center justify-center text-[10px] font-bold text-gray-500">✓</span>
@@ -238,27 +226,24 @@ const TransformativeImpact: React.FC = () => {
                         </h4>
                         <div className="grid gap-2">
                           {caseStudy.impacts.map((impact, i) => (
-                            <motion.div
+                            <div
                               key={i}
-                              initial={{ opacity: 0, x: 20 }}
-                              animate={{ opacity: 1, x: 0 }}
-                              transition={{ delay: i * 0.1 }}
                               className={`flex items-center gap-3 p-2.5 rounded-lg ${caseStudy.color.light} hover:${caseStudy.color.base} transition-colors duration-300`}
                             >
                               <div className={`w-1.5 h-1.5 rounded-full ${caseStudy.color.iconColor.replace('text-', 'bg-')}`} />
                               <span className="text-sm text-gray-600">{impact}</span>
-                            </motion.div>
+                            </div>
                           ))}
                         </div>
                       </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                    </div>
+                  </div>
+                </div>
 
                 {/* Subtle brand accent on hover */}
                 <div className={`absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r ${caseStudy.color.accent} opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-b-2xl`}></div>
               </div>
-            </motion.div>
+            </div>
           ))}
         </div>
 

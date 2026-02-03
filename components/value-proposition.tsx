@@ -141,13 +141,11 @@ const ValueProposition = () => {
                   onClick={() => handleTouch(index)}
                   className={`${layer.width} ${layer.translate} relative cursor-pointer group select-none`}
                 >
-                  <motion.div
+                  <div
                     className={`w-full rounded-lg sm:rounded-xl border border-[#b48a98]/10 shadow-sm 
-                      transition-all duration-300 backdrop-blur-[2px] overflow-hidden
+                      transition-all duration-300 ease-out backdrop-blur-[2px] overflow-hidden
+                      bg-gradient-to-r ${hoveredLayer === index ? layer.hoverColor : layer.color}
                       ${hoveredLayer === index ? 'shadow-lg scale-[1.02] -translate-y-1' : 'shadow-sm'}`}
-                    style={{
-                      background: `linear-gradient(to right, ${hoveredLayer === index ? layer.hoverColor : layer.color})`,
-                    }}
                   >
                     <div className="p-3 sm:p-4 md:p-5">
                       <div className="flex items-center gap-3 sm:gap-4">
@@ -162,24 +160,20 @@ const ValueProposition = () => {
                           </h3>
                         </div>
                       </div>
-                      <AnimatePresence mode="wait">
-                        {hoveredLayer === index && (
-                          <motion.div
-                            initial={{ opacity: 0, height: 0 }}
-                            animate={{ opacity: 1, height: "auto" }}
-                            exit={{ opacity: 0, height: 0 }}
-                            transition={{ duration: isReducedMotion ? 0 : 0.2 }}
-                          >
-                            <div className="mt-3 sm:mt-4 pl-9 sm:pl-14 pr-2 sm:pr-4">
-                              <p className="text-sm sm:text-base text-gray-600 leading-relaxed">
-                                {layer.description}
-                              </p>
-                            </div>
-                          </motion.div>
-                        )}
-                      </AnimatePresence>
+                      <div
+                        className="grid transition-[grid-template-rows] duration-200 ease-out"
+                        style={{ gridTemplateRows: hoveredLayer === index ? "1fr" : "0fr" }}
+                      >
+                        <div className="min-h-0 overflow-hidden">
+                          <div className="mt-3 sm:mt-4 pl-9 sm:pl-14 pr-2 sm:pr-4">
+                            <p className="text-sm sm:text-base text-gray-600 leading-relaxed">
+                              {layer.description}
+                            </p>
+                          </div>
+                        </div>
+                      </div>
                     </div>
-                  </motion.div>
+                  </div>
                   
                   {/* Layer Connection Line */}
                   {index < pyramidLayers.length - 1 && (
