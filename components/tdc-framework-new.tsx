@@ -353,7 +353,7 @@ export default function TdcFrameworkNew() {
             transition={{ duration: 0.6, delay: 0.1 }}
             className={`${typography.h2} text-gray-900 ${typography.spacing.titleMargin}`}
           >
-            The TDC 4D Operating System for{" "}
+            An Operating System for{" "}
             <span className="text-[#b48a98]">
               Transformation
             </span>
@@ -399,7 +399,7 @@ export default function TdcFrameworkNew() {
               className="inline-block"
             >
               <h3 className="text-xl lg:text-2xl font-bold text-gray-900 mb-3">
-                The 4D Framework is guided by 
+                The 4D Framework is guided by
               </h3>
               <div className="flex items-baseline justify-center gap-3">
                 <span className="text-4xl font-bold text-[#b48a98]">3</span>
@@ -440,7 +440,7 @@ export default function TdcFrameworkNew() {
           transition={{ duration: 0.6, delay: 0.5 }}
           className="mb-12"
         >
-          <p className="text-[#b48a98] font-medium mb-3 text-sm">The 4D Phases:</p>
+          <p className="text-[#b48a98] font-medium mb-3 text-sm">Discover · Design · Deliver · Drive</p>
           <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4 leading-tight">
             Built for What Transformation{" "}
             <span className="text-[#b48a98]">Really Takes</span>
@@ -489,24 +489,6 @@ export default function TdcFrameworkNew() {
               From vision to velocity — TDC delivers what transformation really takes.
             </p>
           </div>
-        </motion.div>
-
-        {/* Simple CTA */}
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.6, delay: 1.1 }}
-          className="text-center"
-        >
-          <motion.button 
-            whileHover={{ scale: 1.05, y: -2 }}
-            whileTap={{ scale: 0.98 }}
-            className="group inline-flex items-center gap-3 px-8 py-4 bg-[#b48a98] text-white rounded-full font-semibold hover:bg-[#9a7a88] transition-all duration-300 shadow-lg hover:shadow-xl"
-          >
-            See 4D in Action
-            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-300" />
-          </motion.button>
         </motion.div>
       </div>
     </section>

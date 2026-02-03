@@ -1,11 +1,9 @@
 "use client"
 
 import Image from "next/image"
-import Link from "next/link"
 import { motion } from "framer-motion"
-import { ArrowRight, CheckCircle, Users, TrendingUp, Sparkles, Target, Shield } from "lucide-react"
+import { CheckCircle, Users, TrendingUp, Sparkles, Target, Shield } from "lucide-react"
 import { typography, getContainerClasses } from "@/lib/typography"
-import { Button } from "@/components/ui/button"
 import { assetPath } from "@/lib/asset-path"
 
 const Hero = () => {
@@ -103,27 +101,6 @@ const Hero = () => {
               Our proven <span className="text-[#cea7b1] font-semibold">4D Framework</span> delivers transformation under pressure, at enterprise scale, with measurable outcomes that endure.
             </motion.p>
 
-            <motion.div 
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.8, duration: 0.8 }}
-              className="flex flex-col sm:flex-row gap-4 pt-4"
-            >
-              <Link 
-                href="/contact" 
-                className="group inline-flex items-center justify-center gap-3 bg-gradient-to-r from-[#5b3c46] via-[#996475] to-[#cea7b1] hover:from-[#996475] hover:via-[#cea7b1] hover:to-[#ffeef3] text-white px-8 py-4 rounded-full shadow-xl hover:shadow-2xl transition-all duration-300 font-semibold text-base"
-              >
-                <span>Start Your Transformation</span>
-                <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform duration-300" />
-              </Link>
-              <a
-                href="#4d-framework"
-                className="group inline-flex items-center justify-center gap-3 border-2 border-white/30 text-white hover:bg-white/10 hover:border-[#cea7b1]/50 font-semibold px-8 py-4 rounded-full transition-all duration-300 text-base backdrop-blur-sm"
-              >
-                <span>Explore 4D Framework</span>
-                <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform duration-300" />
-              </a>
-            </motion.div>
           </motion.div>
 
           <motion.div 

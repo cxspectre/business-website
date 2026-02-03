@@ -1,8 +1,20 @@
+import type { Metadata } from "next"
 import { Compass, Network, Cpu, ArrowRight, Building2, Timer, Lock } from "lucide-react"
 import ServiceHero from "@/components/service-hero"
 import ServiceDetail from "@/components/service-detail"
 import ServiceProcess from "@/components/service-process"
 import SecondaryCta from "@/components/secondary-cta"
+
+export const metadata: Metadata = {
+  title: "Services | Enterprise Transformation",
+  description:
+    "Strategic advisory, cloud & infrastructure, ServiceNow, AI & automation, change management. Enterprise transformation that lasts — from advisory to execution.",
+  openGraph: {
+    title: "Services | Tanja Drefke Consult",
+    description:
+      "Enterprise transformation services: strategy, cloud, ITSM, AI, change management. Built for scale and measurable impact.",
+  },
+}
 
 const credibilityMarkers = [
   { icon: Building2, text: "Enterprise-scale" },

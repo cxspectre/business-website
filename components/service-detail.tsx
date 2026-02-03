@@ -168,20 +168,12 @@ const ServiceDetail = () => {
       <div className={getContainerClasses("main", "section")}>
         {/* Section Header */}
         <div className="mb-16">
-          <motion.span 
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            className="inline-block text-sm font-medium text-[#b48a98] mb-2"
-          >
-            Our Expertise
-          </motion.span>
-          
           <motion.h2 
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             className="text-3xl sm:text-4xl font-bold text-gray-900 mb-4"
           >
-            Solving What Matters in the Digital Space
+            Our Expertise
           </motion.h2>
 
           <motion.p
@@ -189,7 +181,7 @@ const ServiceDetail = () => {
             whileInView={{ opacity: 1, y: 0 }}
             className="text-gray-600 text-lg max-w-2xl mb-8"
           >
-            From advisory to execution, we help leaders navigate transformation with clarity, consequence, and measurable impact.
+            Explore our service areas below, or filter by topic to find what matters most to you.
           </motion.p>
 
           {/* Filter Tags */}

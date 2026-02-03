@@ -2,8 +2,7 @@
 
 import { useState, useCallback, useEffect } from "react"
 import { motion, AnimatePresence } from "framer-motion"
-import { ChevronRight, Building2, Factory, Landmark, ArrowRight } from "lucide-react"
-import Link from "next/link"
+import { ChevronRight, Building2, Factory, Landmark } from "lucide-react"
 import { typography, getContainerClasses } from "@/lib/typography"
 
 type Phase = "Discover" | "Design" | "Deliver" | "Drive"
@@ -272,27 +271,12 @@ const TransformativeImpact: React.FC = () => {
           className="text-center"
         >
           <div className="bg-white/80 backdrop-blur-sm rounded-3xl p-8 shadow-lg border border-gray-100">
-            <p className="text-lg text-gray-700 mb-6 leading-relaxed">
+            <p className="text-lg text-gray-700 leading-relaxed">
               Different industries. Different constraints.{" "}
               <span className="font-bold bg-gradient-to-r from-[#b48a98] to-[#9a7a88] bg-clip-text text-transparent text-xl">
                 One method: The TDC 4D Framework.
               </span>
             </p>
-            
-            <motion.div
-              whileHover={{ scale: 1.05, y: -2 }}
-              whileTap={{ scale: 0.98 }}
-            >
-              <Link
-                href="/framework"
-                className="group inline-flex items-center gap-3 px-6 py-3 bg-gradient-to-r from-[#b48a98] to-[#9a7a88] text-white rounded-full font-semibold hover:from-[#9a7a88] hover:to-[#8a6a78] transition-all duration-300 shadow-lg hover:shadow-xl"
-              >
-                Explore the 4D Framework
-                <div className="bg-white/20 p-1 rounded-full group-hover:bg-white/30 transition-colors duration-300">
-                  <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
-                </div>
-              </Link>
-            </motion.div>
           </div>
         </motion.div>
       </div>

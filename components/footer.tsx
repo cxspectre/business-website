@@ -59,10 +59,10 @@ const Footer = () => {
               <li className="flex items-center group">
                 <Phone className="w-5 h-5 text-[#b48a98] mr-3" />
                 <a 
-                  href="tel:+31707445888" 
+                  href="tel:+31615544111" 
                   className="text-gray-600 group-hover:text-[#b48a98] transition-colors"
                 >
-                  +31 (0)70 74 45 88 8
+                  +31 6 15 54 41 11
                 </a>
               </li>
               <li className="flex items-center group">

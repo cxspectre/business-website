@@ -3,7 +3,6 @@
 import { motion } from "framer-motion"
 import { 
   AlertCircle, 
-  ArrowRight,
   TrendingDown,
   Shield,
   Users,
@@ -130,28 +129,6 @@ const ProblemSection = () => {
             </motion.div>
           ))}
         </div>
-
-        {/* Bottom CTA */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.6, duration: 0.8 }}
-          viewport={{ once: true }}
-          className="text-center"
-        >
-          <div className="bg-gradient-to-br from-white to-[#ffeef3]/20 rounded-[40px] p-16 shadow-sm border border-[#cea7b1]/20">
-            <h3 className="text-2xl md:text-3xl font-bold text-[#0b1c28] mb-8 leading-tight">
-              We don't fix symptoms. We build the structure that prevents failure — from day one.
-            </h3>
-            <a 
-              href="#4d-framework"
-              className="group inline-flex items-center gap-3 bg-gradient-to-r from-[#5b3c46] via-[#996475] to-[#cea7b1] hover:from-[#996475] hover:via-[#cea7b1] hover:to-[#ffeef3] text-white px-8 py-4 rounded-full text-lg font-semibold transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105"
-            >
-              Discover the 4D Approach
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-300" />
-            </a>
-          </div>
-        </motion.div>
 
       </div>
     </section>

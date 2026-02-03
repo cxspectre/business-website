@@ -1,4 +1,12 @@
+import type { Metadata } from "next"
 import { BookOpen } from "lucide-react"
+
+export const metadata: Metadata = {
+  title: "Case Studies",
+  description:
+    "Transformation stories and case studies from Tanja Drefke Consult. Real outcomes from enterprise transformation programs. Coming soon.",
+  robots: { index: true, follow: true },
+}
 
 export default function CaseStudies() {
   return (

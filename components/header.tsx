@@ -2,10 +2,12 @@
 
 import { useState, useEffect } from "react"
 import Link from "next/link"
+import { usePathname } from "next/navigation"
 import { Menu, X, ArrowRight } from "lucide-react"
 import AnimatedLogo from "./animated-logo"
 
 const Header = () => {
+  const pathname = usePathname()
   const [isScrolled, setIsScrolled] = useState(false)
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [isMounted, setIsMounted] = useState(false)
@@ -55,40 +57,45 @@ const Header = () => {
     <header
       className={`fixed left-1/2 -translate-x-1/2 z-50 transition-all duration-500 ease-in-out 
       ${isMounted && isScrolled 
-        ? "top-6 w-[85%] bg-white shadow-lg border border-gray-100" 
-        : "top-8 w-[92%] bg-white backdrop-blur-md border border-gray-100"}
-      backdrop-blur-sm rounded-2xl`}
+        ? "top-6 w-[85%] bg-white shadow-lg shadow-[#996475]/8 border border-[#cea7b1]/25" 
+        : "top-8 w-[92%] bg-white backdrop-blur-md border border-[#cea7b1]/20"}
+      rounded-2xl`}
     >
       <div className={`max-w-[90rem] mx-auto flex items-center justify-between transition-all duration-300
-        ${isMounted && isScrolled ? "px-5 h-14" : "px-6 h-16"}`}>
-        <Link href="/" className="flex items-center">
-          <div className={`relative transition-all duration-300 ${isMounted && isScrolled ? "h-12 w-36" : "h-14 w-40"}`}>
-            <AnimatedLogo className="w-full h-full" isScrolled={isMounted && isScrolled} shouldPlay={shouldPlayVideo} />
-          </div>
+        ${isMounted && isScrolled ? "px-6 h-16" : "px-7 h-20"}`}>
+        {/* Logo + nav on the left */}
+        <div className="flex items-center gap-6 md:gap-8">
+          <Link href="/" className="flex items-center shrink-0">
+            <div className={`relative transition-all duration-300 ${isMounted && isScrolled ? "h-14 w-40" : "h-16 w-44"}`}>
+              <AnimatedLogo className="w-full h-full" isScrolled={isMounted && isScrolled} shouldPlay={shouldPlayVideo} />
+            </div>
+          </Link>
+
+          {/* Desktop Navigation */}
+          <nav className="hidden md:flex items-center">
+            <div className={`flex items-center transition-all duration-300 ${isMounted && isScrolled ? "space-x-1" : "space-x-2"}`}>
+              <NavLink href="/services" label="Services" isScrolled={isMounted && isScrolled} isActive={pathname === "/services"} />
+              <NavLink href="/about" label="About" isScrolled={isMounted && isScrolled} isActive={pathname === "/about"} />
+              <NavLink href="/thetanjaroom" label="TheTanjaRoom" isScrolled={isMounted && isScrolled} isActive={pathname === "/thetanjaroom"} />
+            </div>
+          </nav>
+        </div>
+
+        {/* Contact button - right side (desktop only) */}
+        <Link
+          href="/contact"
+          className={`hidden md:flex transition-all duration-300 group shrink-0 font-medium items-center gap-2
+            ${isMounted && isScrolled 
+              ? "bg-[#5b3c46] hover:bg-[#996475] text-[#f4e4e9] px-4 py-1.5 text-[13px] rounded-full shadow-md hover:shadow-lg hover:shadow-[#996475]/25" 
+              : "bg-[#5b3c46] hover:bg-[#996475] text-[#f4e4e9] px-5 py-2 text-sm rounded-full shadow-lg hover:shadow-xl hover:shadow-[#996475]/20"}`}
+        >
+          Contact
+          <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
         </Link>
 
-        {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center">
-          <div className={`flex transition-all duration-300 ${isMounted && isScrolled ? "space-x-5" : "space-x-6"}`}>
-            <NavLink href="/services" label="Services" isScrolled={isMounted && isScrolled} />
-            <NavLink href="/about" label="About" isScrolled={isMounted && isScrolled} />
-            <NavLink href="/thetanjaroom" label="TheTanjaRoom" isScrolled={isMounted && isScrolled} />
-          </div>
-          <Link
-            href="/contact"
-            className={`ml-6 transition-all duration-300 group
-              ${isMounted && isScrolled 
-                ? "bg-white hover:bg-white/90 text-[#b48a98] px-4 py-1.5 text-[13px] rounded-full shadow-md hover:shadow-lg flex items-center gap-2" 
-                : "bg-white hover:bg-white/90 text-[#b48a98] px-5 py-2 text-sm rounded-full shadow-lg hover:shadow-xl flex items-center gap-2"}`}
-          >
-            Contact
-            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-          </Link>
-        </nav>
-
-        {/* Mobile Menu Button */}
+        {/* Mobile Menu Button - right side */}
         <button
-          className="md:hidden text-[#b48a98] hover:text-[#b48a98]/80 transition-colors"
+          className="md:hidden text-[#5b3c46] hover:text-[#996475] transition-colors p-2 -m-2 rounded-lg hover:bg-[#cea7b1]/10"
           onClick={toggleMenu}
           aria-label={isMenuOpen ? "Close menu" : "Open menu"}
         >
@@ -98,14 +105,14 @@ const Header = () => {
 
       {/* Mobile Navigation */}
       {isMenuOpen && (
-        <div className="md:hidden absolute top-full left-0 right-0 mt-2 bg-white border border-gray-100 rounded-xl overflow-hidden shadow-lg">
-          <nav className="flex flex-col p-4 space-y-2">
-            <MobileNavLink href="/services" label="Services" onClick={toggleMenu} />
-            <MobileNavLink href="/about" label="About" onClick={toggleMenu} />
-            <MobileNavLink href="/thetanjaroom" label="TheTanjaRoom" onClick={toggleMenu} />
+        <div className="md:hidden absolute top-full left-0 right-0 mt-2 bg-white border border-[#cea7b1]/25 rounded-xl overflow-hidden shadow-lg shadow-[#996475]/8">
+          <nav className="flex flex-col p-4 space-y-1">
+            <MobileNavLink href="/services" label="Services" pathname={pathname} onClick={toggleMenu} />
+            <MobileNavLink href="/about" label="About" pathname={pathname} onClick={toggleMenu} />
+            <MobileNavLink href="/thetanjaroom" label="TheTanjaRoom" pathname={pathname} onClick={toggleMenu} />
             <Link
               href="/contact"
-              className="bg-white hover:bg-white/90 text-[#b48a98] px-4 py-2 rounded-full text-center text-sm shadow-md hover:shadow-lg flex items-center justify-center gap-2 group"
+              className="mt-3 bg-[#5b3c46] hover:bg-[#996475] text-[#f4e4e9] px-4 py-2.5 rounded-full text-center text-sm font-medium flex items-center justify-center gap-2 group"
               onClick={toggleMenu}
             >
               Contact
@@ -118,16 +125,20 @@ const Header = () => {
   )
 }
 
-const NavLink = ({ href, label, isScrolled }: { href: string; label: string; isScrolled: boolean }) => {
+const NavLink = ({ href, label, isScrolled, isActive }: { href: string; label: string; isScrolled: boolean; isActive?: boolean }) => {
   return (
     <Link 
       href={href} 
-      className={`transition-all duration-300 relative group px-3 py-1.5 rounded-lg
-        ${isScrolled 
-          ? "text-gray-800 hover:text-[#b48a98] text-[13px] hover:bg-gray-50" 
-          : "text-gray-800 hover:text-[#b48a98] text-sm hover:bg-gray-50"}`}
+      className={`transition-all duration-300 relative group px-3 py-2 rounded-lg font-medium
+        ${isScrolled ? "text-[13px]" : "text-sm"}
+        ${isActive 
+          ? "text-[#5b3c46] bg-[#cea7b1]/15" 
+          : "text-gray-700 hover:text-[#996475] hover:bg-[#cea7b1]/10"}`}
     >
       {label}
+      {isActive && (
+        <span className="absolute bottom-1 left-3 right-3 h-0.5 bg-[#996475]/60 rounded-full" aria-hidden />
+      )}
     </Link>
   )
 }
@@ -135,16 +146,20 @@ const NavLink = ({ href, label, isScrolled }: { href: string; label: string; isS
 const MobileNavLink = ({
   href,
   label,
+  pathname,
   onClick,
 }: {
   href: string
   label: string
+  pathname: string
   onClick: () => void
 }) => {
+  const isActive = pathname === href
   return (
     <Link
       href={href}
-      className="text-gray-800 font-medium hover:text-[#b48a98] transition-colors text-lg py-2 px-4 rounded-xl hover:bg-gray-50"
+      className={`font-medium transition-colors text-lg py-2.5 px-4 rounded-xl
+        ${isActive ? "text-[#5b3c46] bg-[#cea7b1]/15" : "text-gray-800 hover:text-[#996475] hover:bg-[#cea7b1]/10"}`}
       onClick={onClick}
     >
       {label}

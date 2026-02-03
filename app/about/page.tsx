@@ -1,3 +1,4 @@
+import type { Metadata } from "next"
 import { Award, Heart, Lightbulb, ArrowRight, CheckCircle2, Trophy } from "lucide-react"
 import DifferentiatorsSection from "@/components/about/differentiators-section"
 import CtaSection from "@/components/about/cta-section"
@@ -6,6 +7,17 @@ import Link from "next/link"
 import ScrollGradientDivider from "@/components/scroll-gradient-divider"
 import { typography } from "@/lib/typography"
 import { assetPath } from "@/lib/asset-path"
+
+export const metadata: Metadata = {
+  title: "About | Leadership & Expertise",
+  description:
+    "Meet Tanja Drefke. 25+ years leading enterprise IT transformation across industries and continents. CCMP, PMP, CSM, SAFe SPC. Clarity, accountability, empathy.",
+  openGraph: {
+    title: "About | Tanja Drefke Consult",
+    description:
+      "Meet Tanja Drefke. 25+ years leading enterprise IT transformation. Strategic transformation leadership.",
+  },
+}
 
 const highlights = [
       "25+ Years of Experience & Insight",
@@ -59,19 +71,19 @@ const values = [
 
 const impactMetrics = [
   {
-    metric: "€40M+",
-    label: "Program Value",
-    description: "Successfully delivered transformations"
+    metric: "40%",
+    label: "Cost Reduction",
+    description: "Global cloud transformation across 288 sites"
   },
   {
-    metric: "15+",
-    label: "Countries",
-    description: "Global implementation expertise"
+    metric: "200+ hours",
+    label: "Monthly Efficiency Gain",
+    description: "Automated compliance and governance framework"
   },
   {
-    metric: "100%",
-    label: "Delivery",
-    description: "Zero-downtime transformation"
+    metric: "15 Countries",
+    label: "AI Integration",
+    description: "End-to-end SAP and AI/ML supply chain optimization"
   }
 ]
 
@@ -184,17 +196,9 @@ export default function About() {
                 <p className="text-lg text-[#b48a98] font-medium mb-6">
                   Founder. Change Strategist. Transformation Architect.
                 </p>
-                <div className="space-y-4 text-gray-600 leading-relaxed">
-                  <p>
-                    With 25+ years leading multimillion-euro programs across global industries,
-                    Tanja brings clarity to complexity.
-                  </p>
-                  <p>
-                    Her leadership bridges deep technical expertise with people-first design.
-                    Whether steering through governance chaos or aligning burned-out teams,
-                    she brings consequence-driven transformation that sticks.
-                  </p>
-                </div>
+                <p className="text-gray-600 leading-relaxed">
+                  With over 25 years of experience in enterprise IT, Tanja Drefke has led transformation programs across industries and continents — specializing in turning complexity into streamlined, scalable solutions.
+                </p>
               </div>
 
               {/* Impact Metrics */}

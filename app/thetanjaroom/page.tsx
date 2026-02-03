@@ -1,4 +1,15 @@
+import type { Metadata } from "next"
 import { ArrowRight, Brain, BookOpen, FileText, Leaf, Zap, Book, CheckCircle } from "lucide-react"
+
+export const metadata: Metadata = {
+  title: "TheTanjaRoom",
+  description:
+    "AI companion, signature programs, transformation tools, CellSync supplements, integrative devices, systemic insights. Sustainable transformation — depth on your terms.",
+  openGraph: {
+    title: "TheTanjaRoom | Tanja Drefke Consult",
+    description: "Programs, tools, and insights for sustainable transformation. Intelligence in every step.",
+  },
+}
 
 const offerings = [
   {

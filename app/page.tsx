@@ -1,3 +1,4 @@
+import type { Metadata } from "next"
 import Hero from "@/components/hero"
 import ProblemSection from "@/components/problem-section"
 import ValueProposition from "@/components/value-proposition"
@@ -9,6 +10,17 @@ import AboutTeaser from "@/components/about-teaser"
 import CtaBanner from "@/components/cta-banner"
 import ScrollGradientDivider from "@/components/scroll-gradient-divider"
 import { typography } from "@/lib/typography"
+
+export const metadata: Metadata = {
+  title: "Enterprise Transformation & Strategy",
+  description:
+    "From strategy to AI-enabled go-live. Master complexity, accelerate value, scale with confidence. 25+ years enterprise transformation. 4D Framework.",
+  openGraph: {
+    title: "Tanja Drefke Consult | Enterprise Transformation & Strategy",
+    description:
+      "From strategy to AI-enabled go-live. Master complexity, accelerate value, scale with confidence.",
+  },
+}
 
 export default function Home() {
   return (

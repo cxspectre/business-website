@@ -1,7 +1,7 @@
 "use client"
 
 import { motion } from "framer-motion"
-import { Heart, Users, Brain, Lightbulb, ArrowRight, Compass } from "lucide-react"
+import { Heart, Users, Brain, Lightbulb, Compass } from "lucide-react"
 import { typography, getContainerClasses } from "@/lib/typography"
 
 const HumanComplexity = () => {
@@ -147,20 +147,6 @@ const HumanComplexity = () => {
           </motion.div>
         </div>
 
-        {/* Bottom CTA */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.6 }}
-          className="text-center"
-        >
-          <div className="inline-flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-[#5b3c46] to-[#cea7b1] 
-                        text-white rounded-full hover:shadow-lg transition-all duration-300 cursor-pointer group">
-            <span className="font-medium">Experience Transformation That Honors Complexity</span>
-            <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-          </div>
-        </motion.div>
       </div>
     </section>
   )
